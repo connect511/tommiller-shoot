@@ -114,6 +114,18 @@ section.cr{background:var(--cream)}
 footer{padding:40px 0 60px;border-top:1px solid var(--line);text-align:center;font-size:11px;color:var(--dim);letter-spacing:.12em;text-transform:uppercase}
 footer .logos{display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:14px}
 .fab{position:fixed;right:14px;bottom:14px;z-index:50;background:var(--ink);color:#fff;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:10px 14px;border-radius:30px;text-decoration:none}
+.scr{margin-top:22px;border:1px solid var(--ink);background:#fff}
+.scr .hd{display:flex;justify-content:space-between;align-items:baseline;padding:14px 16px;border-bottom:1px solid var(--line)}
+.scr .hd h3{font-size:15px}
+.scr .hd span{font-size:11px;color:var(--mute)}
+.scr .ln{padding:12px 16px 4px}
+.scr .ln p{font-size:15.5px;line-height:1.55;padding:7px 0 7px 14px;border-left:1px solid var(--line);margin-bottom:6px}
+.scr .ln p em{font-style:normal;background:var(--soft);padding:0 4px;border:1px dashed var(--dim)}
+.scr .ln p small{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:2px}
+.exv{position:relative;width:62%;max-width:280px;margin:16px auto 6px;aspect-ratio:9/16;background:#111;overflow:hidden}
+.exv video{width:100%;height:100%;object-fit:cover}
+.exv .snd{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:20px}
+.exn{text-align:center;font-size:11px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase;padding-bottom:12px}
 </style>
 </head>
 <body>
@@ -143,6 +155,17 @@ footer .logos{display:flex;justify-content:center;align-items:center;gap:12px;ma
   <div class="tl" id="tl"></div>
 </div></section>
 
+<section class="cr" id="scripts" data-ch="Scripts"><div class="col">
+  <div class="k">What we're shooting for</div>
+  <h2>2 scripts, <span>one shoot day</span></h2>
+  <p class="sub">Both reels are covered by today's shot list. Highlighted words are details Rishabh confirms before the voice-over.</p>
+  <div class="scr"><div class="hd"><h3>Script 1 · The introduction</h3><span>~45 sec</span></div>
+    <div class="exv" id="exv"><video src="example_intro.mp4" poster="example_intro.jpg" muted loop playsinline preload="metadata"></video><span class="snd" id="snd">Tap for sound</span></div>
+    <div class="exn">Example — the format we're recreating</div>
+    <div class="ln"><p><small>Hook</small>Hey, I'm Rishabh, and I build Tom Miller, premium performance eyewear, made in India for people who actually wear their sunglasses.</p><p><small>Proof</small>We've put frames on <em>X thousand</em> faces across <em>X cities</em>, and every single drop sells out faster than the last.</p><p><small>Insight</small>That taught me something. Everybody in this industry sells you a logo. Nobody asks the real question: how does a frame feel in the tenth hour, not the first minute?</p><p><small>Problem</small>For decades, India had two choices: cheap frames that fall apart in a season, or imported labels where you pay for the name, not the lens.</p><p><small>Change</small>We decided that needed to change. Optics first. Fit second. Everything else earns its place.</p><p><small>Standard</small>Every Tom Miller frame is checked for fit, finish, hinge tension and lens clarity, and I wear every single one myself before it reaches you.</p><p><small>Vision</small>What we're building isn't sunglasses. It's how you see your day.</p><p><small>Close</small>And honestly, this is just 1% of what Indian eyewear is going to become. Follow along. This chapter is only getting started.</p></div></div>
+  <div class="scr"><div class="hd"><h3>Script 2 · A day in my life</h3><span>~75 sec</span></div>
+    <div class="ln"><p><small>Open</small>Stay with me as a <em>age</em>-year-old founder building India's finest performance eyewear.</p><p><small>Morning ritual</small>Mornings are slow on purpose. Coffee first, then the markets. Ten minutes on the numbers before anyone needs anything from me.</p><p><small>Getting ready</small>Dressing is part of the work. Watch, perfume, and then the frame. It's the last thing I put on and the first thing people notice.</p><p><small>The drive</small>The drive to the office is my thinking time. Sunglasses on, phone face down.</p><p><small>Founder at work</small>First half of the day is numbers: sales, returns, stock, every channel. I track them closely, but I don't like to live in the spreadsheet.</p><p><small>Design desk</small>Afternoon belongs to the design desk. Sketches, lens samples, hinge tests. If a frame isn't good enough for me, it isn't good enough for you.</p><p><small>Flagship store</small>Then I walk into our Model Town store and just watch people try frames on. Ten minutes with a customer beats any report.</p><p><small>Golden hour</small>Golden hour is my favourite light. It's also the best test a lens can get.</p><p><small>Night</small>And because I'm not perfect, I like to end my days at <em>favourite lounge / jazz bar</em>, sipping <em>drink</em>, watching the city go by.</p><p><small>Close</small>Today was repetitive. But at this stage, repeatable matters more than impressive ever will.</p></div></div>
+</div></section>
 <div id="blocks"></div>
 
 <section class="cr" id="looks"><div class="col">
@@ -354,6 +377,10 @@ setInterval(()=>{const a=hvs[hi];hi=(hi+1)%hvs.length;const b=hvs[hi];b.currentT
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{threshold:.35});
 document.querySelectorAll('.ref video').forEach(v=>io.observe(v));
 
+// example video
+const ex=document.querySelector('#exv video'),snd=document.getElementById('snd');
+new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?ex.play().catch(()=>{}):ex.pause()),{threshold:.4}).observe(ex);
+document.getElementById('exv').addEventListener('click',()=>{ex.muted=!ex.muted;if(!ex.muted){ex.currentTime=0;ex.play()}snd.textContent=ex.muted?'Tap for sound':'Sound on'});
 // progress + chapter
 const ch=document.getElementById('ch'),pg=document.getElementById('prog');
 const secs=[...document.querySelectorAll('section[data-ch]')];
