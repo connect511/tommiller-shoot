@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shoot Day 01 — Rishabh × Tom Miller</title>
+<meta name="description" content="Full-day shoot plan: cyclorama + luxury lifestyle B-roll.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fff7ef">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--cream:#fff7ef;--ink:#1c1c1c;--mute:#6b6b6b;--dim:#9a9a9a;--line:#dddddd;--soft:#f4efe8}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.55 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img,video{display:block}
+.col{max-width:640px;margin:0 auto;padding:0 20px}
+.k{font-size:10.5px;text-transform:uppercase;letter-spacing:.18em;color:var(--mute)}
+h1,h2,h3{font-weight:400;text-transform:uppercase;letter-spacing:.07em}
+h2{font-size:25px;line-height:1.2;margin:10px 0 12px}
+h2 span,h1 span{color:var(--dim)}
+p.sub{color:var(--mute)}
+section{padding:60px 0;border-top:1px solid var(--line)}
+section.cr{background:var(--cream)}
+
+.bar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .col{display:flex;align-items:center;justify-content:space-between;height:52px}
+.bar img{height:13px}
+.bar .ch{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--ink);width:0}
+
+.hero{background:var(--cream);padding:0 0 40px;border:0}
+.hvid{position:relative;height:62svh;min-height:380px;overflow:hidden;background:#111}
+.hvid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s}
+.hvid video.on{opacity:1}
+.hvid:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 40%,rgba(0,0,0,.65))}
+.hvid .cap{position:absolute;left:20px;right:20px;bottom:18px;z-index:2;color:#fff}
+.hvid .cap .k{color:rgba(255,255,255,.75)}
+.hero h1{font-size:clamp(30px,9vw,48px);line-height:1.08;margin:6px 0 0;color:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.stats div{padding:16px 4px;text-align:center;border-right:1px solid var(--line)}
+.stats div:last-child{border:0}
+.stats b{display:block;font-size:22px;font-weight:400}
+.stats span{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin-top:22px}
+.meta b{display:block;font-weight:500;font-size:14px}
+.meta span{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.note{margin-top:20px;font-size:13px;color:var(--mute);border-left:2px solid var(--ink);padding-left:12px}
+
+/* timeline */
+.tl{margin-top:22px;border-left:1px solid var(--ink);padding-left:18px}
+.tl a{display:block;position:relative;padding:10px 0;color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
+.tl a:before{content:"";position:absolute;left:-23px;top:17px;width:9px;height:9px;border-radius:50%;background:var(--ink)}
+.tl .t{font-size:12px;color:var(--mute);letter-spacing:.06em}
+.tl .n{font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.tl .c{float:right;font-size:11px;color:var(--mute);margin-top:4px}
+
+/* block */
+.bh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.tag{display:inline-block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--ink);padding:3px 8px;margin:0 6px 6px 0}
+.tag.f{background:var(--ink);color:#fff}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin:16px 0 4px;font-size:13px}
+.info span{display:block;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:20px -20px 6px;padding:0 20px 6px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.ref{flex:0 0 72%;max-width:300px;scroll-snap-align:start;position:relative;aspect-ratio:4/5;background:#111;overflow:hidden}
+.ref video{width:100%;height:100%;object-fit:cover}
+.ref .l{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 9px;color:#fff;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.ref .l b{font-weight:500;margin-right:6px;opacity:.7}
+.hint{font-size:11px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+
+.shots{margin-top:18px;border-top:1px solid var(--ink)}
+.shot{display:grid;grid-template-columns:46px 1fr;gap:2px 10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.shot .id{font-size:11px;color:var(--mute);padding-top:2px;letter-spacing:.04em}
+.shot .d{font-size:14.5px}
+.shot .d i{font-style:normal;font-size:10px;letter-spacing:.12em;border:1px solid var(--ink);padding:0 5px;margin-left:6px;vertical-align:2px}
+.shot .s{grid-column:2;font-size:12px;color:var(--mute)}
+.shot.done .d{text-decoration:line-through;color:var(--dim)}
+.shot{cursor:pointer}
+.shot .id:before{content:"";display:inline-block;width:10px;height:10px;border:1px solid var(--ink);margin-right:5px;vertical-align:-1px}
+.shot.done .id:before{background:var(--ink)}
+.cnt{font-size:12px;color:var(--mute)}
+
+/* looks */
+.looks{display:grid;gap:10px;margin-top:20px}
+.look{border:1px solid var(--line);background:#fff;padding:14px 14px 12px}
+.look .top{display:flex;justify-content:space-between;align-items:baseline}
+.look h3{font-size:15px}
+.look .no{font-size:11px;color:var(--dim)}
+.look p{font-size:13px;color:var(--mute);margin-top:4px}
+.look .fr{font-size:12px;margin-top:8px}
+.look .fr b{font-weight:500}
+.recipe{margin-top:18px;background:#fff;border:1px solid var(--ink);padding:16px}
+.recipe ol{padding-left:18px;font-size:14px}
+.recipe li{padding:4px 0;border-bottom:1px solid var(--line)}
+.recipe li:last-child{border:0}
+.recipe li span{color:var(--mute);font-size:12px}
+
+/* lists */
+.acc{border-top:1px solid var(--ink);margin-top:20px}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;padding:15px 0;font-size:14px;text-transform:uppercase;letter-spacing:.08em;display:flex;justify-content:space-between;cursor:pointer}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary:after{content:"+";font-size:18px;line-height:1}
+.acc details[open] summary:after{content:"–"}
+.acc ul{list-style:none;padding:0 0 14px}
+.acc li{font-size:14px;padding:6px 0 6px 16px;position:relative;color:#333}
+.acc li:before{content:"";position:absolute;left:0;top:14px;width:7px;height:1px;background:var(--ink)}
+.rules{display:grid;gap:10px;margin-top:18px}
+.rules div{border:1px solid var(--line);padding:13px 14px;background:#fff;font-size:14px}
+.rules b{display:block;font-weight:500;text-transform:uppercase;letter-spacing:.06em;font-size:12.5px;margin-bottom:3px}
+footer{padding:40px 0 60px;border-top:1px solid var(--line);text-align:center;font-size:11px;color:var(--dim);letter-spacing:.12em;text-transform:uppercase}
+footer .logos{display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:14px}
+.fab{position:fixed;right:14px;bottom:14px;z-index:50;background:var(--ink);color:#fff;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:10px 14px;border-radius:30px;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="bar"><div class="col"><img src="tm_logo.svg" alt="Tom Miller"><span class="ch" id="ch">Shoot Day 01</span></div><div class="prog" id="prog"></div></div>
+
+<section class="hero">
+  <div class="hvid" id="hvid">
+    <div class="cap"><div class="k">Call sheet · Shoot Day 01</div><h1>A day in the life<br>of Rishabh</h1></div>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="col">
+    <div class="meta">
+      <div><span>Date</span><b>TBC — confirm 48h before</b></div>
+      <div><span>Crew call</span><b>06:30 AM</b></div>
+      <div><span>Talent</span><b>Rishabh Kumar</b></div>
+      <div><span>Wrap</span><b>21:00</b></div>
+      <div><span>Hero set</span><b>Cyclorama studio</b></div>
+      <div><span>Style</span><b>Quiet luxury · 4K · 24/120fps</b></div>
+    </div>
+    <p class="note">Every clip on this page is a <b>mood reference</b> for framing, light and pace. We shoot it with Rishabh, his spaces and Tom Miller frames. Tap any shot to tick it off on the day.</p>
+  </div>
+</section>
+
+<section id="glance"><div class="col">
+  <div class="k">The day at a glance</div>
+  <h2>8 blocks, <span>planned around the light</span></h2>
+  <p class="sub">Morning light for the home ritual, the studio through the harsh midday sun, golden hour on the street and the city lights at night.</p>
+  <div class="tl" id="tl"></div>
+</div></section>
+
+<div id="blocks"></div>
+
+<section class="cr" id="looks"><div class="col">
+  <div class="k">Wardrobe · 10 looks</div>
+  <h2>10 outfits, <span>10 frames</span></h2>
+  <p class="sub">Each look is paired with one Tom Miller frame. Rishabh brings the clothes steamed and on hangers; the stylist makes the final call on the day. Frame SKUs are confirmed with the brand team before the shoot.</p>
+  <div class="looks" id="lk"></div>
+</div></section>
+
+<section><div class="col">
+  <div class="k">Checklists</div>
+  <h2>What everyone brings</h2>
+  <div class="acc" id="acc"></div>
+</div></section>
+
+<section class="cr"><div class="col">
+  <div class="k">House rules for the day</div>
+  <h2>How we keep it <span>luxury</span></h2>
+  <div class="rules">
+    <div><b>Slow, never shaky</b>Gimbal or slider on every move. No handheld wobble, no fast whip pans.</div>
+    <div><b>Shoot every shot twice</b>One 4K 24fps take for the edit and one 120fps take for slow-motion.</div>
+    <div><b>Frames are always clean</b>Wipe the glasses before every take: no fingerprints, dust or glare on the lens unless it is planned.</div>
+    <div><b>Vertical-safe framing</b>We shoot 16:9 4K but keep the subject in the centre third so every clip crops cleanly to 9:16 reels.</div>
+    <div><b>No clutter, no logos</b>Clear tables, hide cables, remove other brand labels and keep phone screens on our own content.</div>
+    <div><b>Back-ups on set</b>Data is copied to two drives at lunch and at wrap. Nobody leaves until the copies are verified.</div>
+  </div>
+</div></section>
+
+<footer>
+  <div class="logos"><img src="tm_logo.svg" alt="Tom Miller" style="height:12px"><span>×</span><img src="digistick_logo_color.png" alt="Digistick" style="height:19px"></div>
+  Shoot plan prepared by Digistick
+</footer>
+<a class="fab" href="#glance">Day ↑</a>
+
+<script>
+const V=id=>`https://assets.mixkit.co/videos/${id}/${id}-360.mp4`;
+const T=id=>`https://assets.mixkit.co/videos/${id}/${id}-thumb-360-0.jpg`;
+
+const B=[
+{id:"b0",t:"06:30 – 07:00",n:"Crew call & set-up",loc:"Rishabh's residence",light:"Pre-dawn",look:"—",
+ brief:"Crew loads in quietly, dresses the bedroom, kitchen, wardrobe and mirror area. Lights rigged at the windows to push the morning sun. Glasses, watch, perfume and keys styled on a tray.",
+ refs:[],shots:[]},
+{id:"b1",t:"07:00 – 09:00",n:"The morning ritual",loc:"Residence — bedroom, kitchen, dressing area",light:"Soft window light",look:"Loungewear → Look 2",
+ brief:"Calm, slow and premium. The audience should feel the discipline of a founder's morning. Wakes up in loungewear and leaves the house dressed in Look 2 (White Linen).",
+ refs:[[50753,"Wake-up"],[41865,"Espresso pour"],[33029,"Watch on"],[151,"Jacket at window"],[20766,"Perfume"],[35811,"Loafers"],[221,"Glasses on"],[26923,"Terrace sunrise"]],
+ shots:[
+ ["Alarm / phone lights up on the bedside, hand reaches in","Macro · static · 50mm"],
+ ["Curtains pulled open, sunlight floods the room","Wide · slider in · 24mm"],
+ ["Silhouette at the window looking out at the city","Wide · static · 35mm","HERO"],
+ ["Espresso machine pours, crema close-up","Macro · 120fps · 100mm"],
+ ["Steam rising off the cup, morning light behind","Macro · 120fps · 100mm"],
+ ["First sip of coffee at the window","Mid · slow push · 50mm"],
+ ["Checking stocks on the phone over coffee","OTS · static · 50mm"],
+ ["Thumb scrolling a market app, green numbers","Macro screen · 100mm"],
+ ["Flipping a newspaper or iPad headlines at breakfast","Top-down · 35mm"],
+ ["Wardrobe doors open, hand runs along the shirts","Mid · slider · 35mm"],
+ ["Buttoning the shirt, cuff detail","Close · 85mm"],
+ ["Belt buckle, tucking in","Close · 85mm"],
+ ["Watch strap fastened on the wrist","Macro · 100mm","HERO"],
+ ["Perfume spray, mist caught in backlight","Macro · 120fps · 100mm"],
+ ["Loafers slipped on, laces / tassel detail","Low · 50mm"],
+ ["Tom Miller case opened on the dresser tray","Top-down · 50mm","HERO"],
+ ["Picks the frames up and puts them on — reveal","Close · 120fps · 85mm","HERO"],
+ ["Mirror check, full length, adjusts collar","Wide via mirror · 35mm"],
+ ["Mirror close-up, fixes the frames on the nose","Close via mirror · 85mm"],
+ ["Wallet, keys and glasses case into pockets","Insert · 50mm"],
+ ["Walks out of the door, door closes on camera","Mid → wide · gimbal · 24mm"]]},
+{id:"b2",t:"09:00 – 10:00",n:"The drive",loc:"Residence → studio",light:"Morning sun",look:"Look 2",
+ brief:"Car as a lifestyle object, not a flex. Clean interiors, sunglasses on before pulling out, long lens tracking from the road.",
+ refs:[[35244,"Arrival at dusk"],[72,"Hands on wheel"],[64,"Dashboard wakes up"],[35540,"Highway glide"],[75,"Pulls into parking"],[35577,"Garage reveal"]],
+ shots:[
+ ["Walks to the car, key fob unlocks, lights blink","Wide · gimbal · 24mm"],
+ ["Door opens, sits in, door closes","Mid · interior · 24mm"],
+ ["Start button pressed, dashboard lights up","Macro · 100mm"],
+ ["Sunglasses on, seen in the rear-view mirror","Close · 85mm","HERO"],
+ ["Hands on the wheel, watch visible","Close · 50mm"],
+ ["Side profile driving, city passing in the window","Mid · passenger seat · 35mm"],
+ ["Through the windshield, front of car tracking","Mid · car mount · 35mm"],
+ ["Driver POV road ahead","POV · 24mm"],
+ ["Gear / drive-mode selector shift","Macro · 100mm"],
+ ["Car passes camera on an open road","Wide · long lens · 120fps · 135mm"],
+ ["Drone / high angle car moving through traffic","Aerial (if permitted)"],
+ ["Pulls into parking, tyre detail","Low · 50mm"],
+ ["Steps out — low angle, shoes hit the ground","Low · 120fps · 24mm","HERO"],
+ ["Walks into the building, glasses on","Back follow · gimbal · 35mm"]]},
+{id:"b3",t:"10:00 – 14:30",n:"Cyclorama — 10 looks",loc:"Cyclorama studio (infinity white / grey)",light:"Studio — key + rim + negative fill",look:"Looks 1 – 10",
+ brief:"The hero block. Each look gets the same 6-shot recipe so we walk away with a consistent library of 60 premium portraits. Then the product macro set and 3 intro lines to camera. Change-over target: 15 minutes per look.",
+ refs:[[52269,"Hero on a seamless"],[50641,"Studio set-up"],[50633,"Stylist on collar"],[6747,"Moody key light"],[30016,"Portrait in a suit"],[44070,"Product macro mood"]],
+ recipe:[
+ ["Walk-in full length to mark, stops, looks to lens","Wide · 35mm · 24fps"],
+ ["Slow 180° turn on the spot","Mid · slider arc · 50mm"],
+ ["Frames off → on, eye contact","Close · 120fps · 85mm"],
+ ["Eyes behind the lens, reflection of the light","ECU · 100mm macro"],
+ ["Profile, jaw line, the frame's temple detail","Close · 85mm"],
+ ["Attitude pose — jacket fix / cuff / hand in pocket","Mid · 120fps · 50mm"]],
+ shots:[
+ ["Frames on a plinth, slow 360° turntable","Macro · 100mm","PRODUCT"],
+ ["Light sweep across the lens","Macro · 100mm","PRODUCT"],
+ ["Case snaps open, frames revealed","Top-down · 120fps","PRODUCT"],
+ ["Hand picks the frames off the plinth","Close · 85mm","PRODUCT"],
+ ["Logo / temple engraving detail","Macro · 100mm","PRODUCT"],
+ ["Folding the frames and placing them in a shirt pocket","Close · 85mm","PRODUCT"],
+ ["All 10 frames lined up, dolly along the row","Macro · slider","PRODUCT"],
+ ["Intro line to camera: \"I'm Rishabh, I build Tom Miller.\"","Mid · 50mm · sync sound","TALK"],
+ ["Intro line to camera: \"Every frame starts on my desk.\"","Mid · 50mm · sync sound","TALK"],
+ ["Intro line to camera: \"Follow along, I'll show you how.\"","Mid · 50mm · sync sound","TALK"],
+ ["Outfit transition jump — same mark, same pose, look A → look B","Locked-off · 35mm","EDIT"]]},
+{id:"b4",t:"14:30 – 15:15",n:"Lunch & data back-up",loc:"Studio",light:"—",look:"Change to Look 9",
+ brief:"Crew lunch. DIT copies all cards to two drives. Rishabh changes into Look 9 for the work block. Director reviews the shot list.",
+ refs:[],shots:[]},
+{id:"b5",t:"15:15 – 17:00",n:"The founder at work",loc:"Office / design desk / boardroom",light:"Window + practical lamps",look:"Look 9",
+ brief:"The founder story: decisions, markets, design. Show him thinking, not acting. Lots of hand and screen inserts the editors can cut on the beat.",
+ refs:[[41183,"Laptop at desk"],[1781,"Typing"],[45706,"Stocks on tablet"],[9607,"Market screen"],[23073,"Call at desk"],[241,"Signing"],[13218,"Boardroom"],[221,"Screen in lens"]],
+ shots:[
+ ["Opens the laptop, screen light hits his face","Close · 50mm","HERO"],
+ ["Typing, macro on the keys","Macro · slider · 100mm"],
+ ["Over-the-shoulder typing, glasses on","OTS · 50mm"],
+ ["Screen reflected in the lenses","ECU · 100mm","HERO"],
+ ["Checking stock charts on the laptop","OTS · 50mm"],
+ ["Stocks on the tablet, finger pinch-zoom","Top-down · 35mm"],
+ ["Phone in hand, thumb on the market app","Macro · 100mm"],
+ ["Phone call by the window, pacing","Wide · 35mm"],
+ ["Sketching a frame design on paper","Top-down · 50mm"],
+ ["Inspecting a frame with a loupe","Macro · 100mm"],
+ ["Lens samples / colour swatches spread on the desk","Top-down · 35mm"],
+ ["Signing a document with a fountain pen","Macro · 100mm"],
+ ["Team meeting, Rishabh leads at the head of the table","Wide · slider · 24mm"],
+ ["Handshake closing the meeting","Close · 120fps · 85mm"],
+ ["Takes the glasses off, rubs his eyes, thinks","Close · 85mm"],
+ ["Leans back in the chair, looks out of the window","Mid · 50mm"],
+ ["Coffee placed on the desk next to the keyboard","Insert · 50mm"],
+ ["Closes the laptop, end of the day","Close · 50mm"]]},
+{id:"b6",t:"17:00 – 18:45",n:"Golden hour in the city",loc:"Street / rooftop / Model Town flagship",light:"Golden hour — backlight",look:"Look 4 → Look 3",
+ brief:"The most cinematic hour. Backlit walks, flare through the frames, the flagship store as a destination. Move fast: the light lasts about 40 minutes.",
+ refs:[[4832,"Walk in a suit"],[8941,"Call on the move"],[231,"Rooftop"],[2396,"Night-out walk"],[12854,"Elevator"],[30985,"City from above"]],
+ shots:[
+ ["Walks towards camera, sun behind, slow-motion","Wide · long lens · 120fps · 135mm","HERO"],
+ ["Walking past camera, follow from behind","Gimbal · 35mm"],
+ ["Footsteps, loafers on the pavement","Low · 120fps · 50mm"],
+ ["Crossing the street in the traffic flow","Wide · 85mm"],
+ ["Phone call while walking, sunglasses on","Mid · gimbal · 50mm"],
+ ["Sun flare through the lenses","ECU · 100mm","HERO"],
+ ["Rooftop, adjusts the jacket, looks over the city","Mid → wide · slider · 35mm"],
+ ["Elevator button pressed, watch on wrist","Macro · 100mm"],
+ ["Doors open, he steps out","Mid · 35mm"],
+ ["Walks into the Tom Miller flagship","Back follow · gimbal · 24mm","HERO"],
+ ["Picks a frame off the display wall","Close · 85mm"],
+ ["Tries it on in the store mirror","Close via mirror · 50mm"],
+ ["Interacts with the store team / customer","Mid · 50mm"],
+ ["Coffee at a premium café terrace, glasses on the table","Mid · 50mm"],
+ ["Sitting outside, legs crossed, scrolling the phone","Wide · 35mm"],
+ ["Outfit change: car door shot to bridge Look 4 → Look 3","Mid · 35mm","EDIT"]]},
+{id:"b7",t:"18:45 – 21:00",n:"Night — the luxury hours",loc:"City drive → 5-star hotel lounge / fine-dining",light:"City lights + practicals",look:"Look 3 (night suit)",
+ brief:"Low light, warm practicals, glass and gold. This is where the luxury lifestyle reels come from. Fast lenses, no added flat light.",
+ refs:[[42039,"Night drive"],[49878,"City at night"],[34613,"Hotel corridor"],[4043,"Lounge bar"],[52407,"Wine pour"],[51554,"Champagne"],[22738,"Toast"],[28888,"Watch check"],[43774,"Piano lounge"],[4446,"Yacht mood"]],
+ shots:[
+ ["Night drive, city lights sliding on the windshield","Interior · 35mm"],
+ ["Reflections of the street lights in the sunglasses / lenses","ECU · 100mm","HERO"],
+ ["Valet hand-off at the hotel entrance","Wide · 24mm"],
+ ["Walks through the lobby, slow-motion","Gimbal · 120fps · 35mm","HERO"],
+ ["Hotel corridor, symmetric walk away","Wide · 24mm"],
+ ["Sits at the lounge bar","Mid · 50mm"],
+ ["Drink poured, macro with bokeh","Macro · 120fps · 100mm"],
+ ["Glasses clink in a toast","Macro · 120fps · 100mm"],
+ ["Checks the time on his watch","Close · 85mm"],
+ ["Phone in hand at the lounge, glow on the face","Close · 50mm"],
+ ["Fine-dining plate arrives, cutlery detail","Insert · 50mm"],
+ ["Laughing in conversation with friends / partners","Mid · 85mm"],
+ ["Balcony / window with the skyline, back to camera","Wide · 24mm"],
+ ["Frames folded on the table next to the drink","Insert · 100mm","PRODUCT"],
+ ["Final shot: walks away into the night, glasses on","Wide · long lens · 135mm","HERO"]]}
+];
+
+const LOOKS=[
+["The Black Suit","Black two-piece, black shirt, black loafers","Classic black wayfarer"],
+["The White Linen","White linen shirt, beige trousers, tan loafers","Gold aviator"],
+["The Night Tux","Midnight-blue tuxedo or velvet blazer, white shirt","Black rectangle optical"],
+["The Navy Blazer","Navy blazer, white tee, grey trousers, white sneakers","Tortoise round"],
+["The Turtleneck","Black turtleneck, charcoal trousers, Chelsea boots","Clear / crystal frame"],
+["The Knit Polo","Cream knit polo, olive chinos","Brown gradient square"],
+["The Leather Jacket","Black leather jacket, white tee, black jeans","Gunmetal aviator"],
+["The Ethnic Edit","Bandhgala or minimal kurta in ivory","Gold round metal"],
+["The Office Shirt","Light-blue Oxford shirt, rolled sleeves, navy trousers","Optical — thin metal"],
+["The Overcoat","Camel overcoat or trench over a grey knit","Black oversized square"]];
+
+const LISTS=[
+["Rishabh brings",["All 10 looks, steamed, on hangers, with matching shoes and belts","2 white tees + 2 vests to wear underneath","Watch(es), rings, wallet, car keys","His own perfume, phone, laptop and tablet (logged into market apps)","Fresh haircut 2–3 days before; beard trimmed the night before","Tom Miller frames: the 10 paired SKUs + 5 extras + cases","Water, light snacks; avoid salty food the night before (puffy eyes)"]],
+["Digistick crew (8)",["Director / creative lead","DOP (camera A) + camera B operator","Gaffer + light assistant","Stylist + groomer (hair, skin, anti-shine)","Production manager (call sheet, permissions, food)","DIT / data manager","Runner"]],
+["Camera & lighting kit",["Sony FX3 ×2 + Sony A7S III (back-up)","Lenses: 24mm, 35mm, 50mm, 85mm, 100mm macro, 70–200mm","DJI RS4 Pro gimbal + 1m slider + tripods","Car mount + suction rig","Aputure 600d + 300d, tube lights, 4×4 frames, diffusion, negative fill","ND filters, black promist 1/8, polariser (for glasses glare)","Wireless lav mics ×2 + shotgun mic","24 batteries, 8 × 256GB cards, 2 × 4TB SSD back-up drives"]],
+["Locations to lock",["Residence: bedroom, kitchen, dressing mirror, terrace","Cyclorama studio, 10:00–14:30 slot (white + grey sweep)","Office / design desk + boardroom","A premium street + rooftop for golden hour","Tom Miller flagship, Model Town (store closed or quiet hour)","5-star hotel lounge or fine-dining restaurant (shoot permission)","The car: washed, interior detailed, no clutter"]],
+["Props",["Tom Miller cases, cleaning cloths, display plinth","Leather notebook, fountain pen, frame sketches","Espresso cups, crystal glasses","Newspaper (FT / ET) and a coffee-table book","Fresh flowers for the residence","Lens samples / colour swatches for the desk"]]
+];
+
+const esc=s=>s.replace(/"/g,"&quot;");
+const tags={HERO:"Hero",PRODUCT:"Product",TALK:"Talk",EDIT:"Edit"};
+let total=0;const tlEl=document.getElementById('tl'),bEl=document.getElementById('blocks');
+const done=JSON.parse(localStorage.getItem('tm_shoot')||'{}');
+const refHTML=r=>`<div class="ref"><video muted loop playsinline preload="none" poster="${T(r[0])}" data-src="${V(r[0])}"></video><div class="l">${r[1]}</div></div>`;
+B.forEach((b,bi)=>{
+  let n=b.shots.length+(b.recipe?b.recipe.length*10:0);total+=n;
+  tlEl.insertAdjacentHTML('beforeend',`<a href="#${b.id}"><span class="c">${n?n+' shots':''}</span><div class="t">${b.t}</div><div class="n">${b.n}</div></a>`);
+  let pre=b.id.toUpperCase().replace('B','S');
+  let shots=b.shots.map((s,i)=>{const id=`${bi}-${i+1}`;return `<div class="shot${done[id]?' done':''}" data-k="${id}"><div class="id">${bi}.${String(i+1).padStart(2,'0')}</div><div class="d">${s[0]}${s[2]?`<i>${tags[s[2]]}</i>`:''}</div><div class="s">${s[1]}</div></div>`}).join('');
+  let recipe=b.recipe?`<div class="recipe"><div class="k">Per look — the 6-shot recipe × 10 looks = 60 shots</div><ol>${b.recipe.map(r=>`<li>${r[0]}<br><span>${r[1]}</span></li>`).join('')}</ol></div>`:'';
+  let looks=b.recipe?`<div class="shots" style="margin-top:14px">${LOOKS.map((l,i)=>{let row='';for(let j=0;j<6;j++){const id=`L${i}-${j}`;row+=`<span class="tag${done[id]?' f':''}" data-k="${id}" style="cursor:pointer">${j+1}</span>`}return `<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div style="font-size:13px;margin-bottom:6px">Look ${i+1} · ${l[0]}</div>${row}</div>`}).join('')}</div>`:'';
+  bEl.insertAdjacentHTML('beforeend',`<section id="${b.id}" class="${bi%2?'cr':''}" data-ch="${b.n}"><div class="col">
+   <div class="bh"><div class="k">Block ${bi} · ${b.t}</div><div class="cnt">${n?n+' shots':''}</div></div>
+   <h2>${b.n}</h2>
+   <p class="sub">${b.brief}</p>
+   <div class="info"><div><span>Location</span>${b.loc}</div><div><span>Light</span>${b.light}</div><div><span>Wardrobe</span>${b.look}</div><div><span>Shots</span>${n||'—'}</div></div>
+   ${b.refs.length?`<div class="rail">${b.refs.map(refHTML).join('')}</div><div class="hint">Swipe for references →</div>`:''}
+   ${recipe}${looks}
+   ${b.shots.length?`<div class="k" style="margin-top:22px">${b.recipe?'Extra cyclorama shots':'Shot list'}</div><div class="shots">${shots}</div>`:''}
+  </div></section>`);
+});
+document.getElementById('stats').innerHTML=`<div><b>${total}</b><span>B-roll shots</span></div><div><b>10</b><span>Looks</span></div><div><b>6</b><span>Locations</span></div><div><b>14h</b><span>Shoot day</span></div>`;
+document.getElementById('lk').innerHTML=LOOKS.map((l,i)=>`<div class="look"><div class="top"><h3>${l[0]}</h3><span class="no">Look ${String(i+1).padStart(2,'0')}</span></div><p>${l[1]}</p><div class="fr"><b>Frame:</b> ${l[2]} <span style="color:var(--dim)">· SKU TBC</span></div></div>`).join('');
+document.getElementById('acc').innerHTML=LISTS.map((l,i)=>`<details${i==0?' open':''}><summary>${l[0]}</summary><ul>${l[1].map(x=>`<li>${x}</li>`).join('')}</ul></details>`).join('');
+
+// tick-off
+document.addEventListener('click',e=>{const s=e.target.closest('[data-k]');if(!s)return;const k=s.dataset.k;done[k]=!done[k];s.classList.toggle(s.classList.contains('tag')?'f':'done');localStorage.setItem('tm_shoot',JSON.stringify(done))});
+
+// hero rotating reel
+const HERO=[221,28888,35540,52269,34613,26923];
+const hv=document.getElementById('hvid');let hi=0;
+HERO.forEach((id,i)=>{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.loop=true;v.preload=i?'none':'auto';v.poster=T(id);v.src=V(id);if(!i)v.className='on';hv.prepend(v)});
+const hvs=[...hv.querySelectorAll('video')].reverse();hvs[0].play().catch(()=>{});
+setInterval(()=>{const a=hvs[hi];hi=(hi+1)%hvs.length;const b=hvs[hi];b.currentTime=0;b.play().catch(()=>{});b.classList.add('on');a.classList.remove('on');setTimeout(()=>a.pause(),1000)},3500);
+
+// lazy play refs only when visible
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{threshold:.35});
+document.querySelectorAll('.ref video').forEach(v=>io.observe(v));
+
+// progress + chapter
+const ch=document.getElementById('ch'),pg=document.getElementById('prog');
+const secs=[...document.querySelectorAll('section[data-ch]')];
+addEventListener('scroll',()=>{const h=document.documentElement;pg.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';let c='Shoot Day 01';secs.forEach(s=>{if(s.getBoundingClientRect().top<120)c=s.dataset.ch});ch.textContent=c},{passive:true});
+</script>
+</body>
+</html>
